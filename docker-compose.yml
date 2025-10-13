@@ -1,0 +1,10 @@
+version: "3.8"
+services:
+  apiFindFriend:
+    image: bitnami/postgresql
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRESQL_USERNAME=rabbit
+      - POSTGRESQL_PASSWORD=docker2
+      - POSTGRESQL_DATABASE=apiFindFriend
