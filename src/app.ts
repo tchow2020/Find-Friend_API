@@ -2,8 +2,16 @@ import fastify from "fastify";
 import { env } from "./env";
 import { ZodError } from "node_modules/zod/v4/classic/index.cjs";
 import { orgRoutes } from "./http/controllers/org/routes";
+import fastifyJwt from "@fastify/jwt";
 
 export const app = fastify();
+
+app.register(fastifyJwt, {
+    secret: env.JWT_SECRET,
+    sign: {
+        expiresIn: '10m',
+    }
+})
 
 app.register(orgRoutes);
 
