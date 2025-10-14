@@ -4,6 +4,7 @@ import 'dotenv/config'
 const envSchema = z.object({
     NODE_ENV: z.enum(['dev', 'test', 'prod']).default('dev'),
     PORT: z.coerce.number().default(6666),
+    JWT_SECRET: z.string(),
 })
 
 
