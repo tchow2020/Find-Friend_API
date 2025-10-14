@@ -15,14 +15,14 @@ datasource db {
 }
 
 model Org {
-  id       String @id @default(uuid())
-  name     String
-  email    String @unique
-  password String
-  cep      String
-  address  String
-  whatsapp String
-  city     String
+  id            String @id @default(uuid())
+  name          String
+  email         String @unique
+  password_hash String
+  cep           String
+  address       String
+  whatsapp      String
+  city          String
 
   pets Pet[]
 
