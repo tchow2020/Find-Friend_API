@@ -1,9 +1,9 @@
-import { PrismaCreateOrgRepository } from "@/repositories/prisma/OrgRepository"
+import { PrismaOrgRepository } from "@/repositories/prisma/OrgRepository"
 import { AuthenticateOrgService } from "../authenticateOrg"
 
 export function makeAuthenticateOrgService() {
-    const prismaCreateOrgRepository = new PrismaCreateOrgRepository()
-    const authenticateOrgService = new AuthenticateOrgService(prismaCreateOrgRepository)
+    const prismaOrgRepository = new PrismaOrgRepository()
+    const authenticateOrgService = new AuthenticateOrgService(prismaOrgRepository)
 
     return authenticateOrgService
 }
