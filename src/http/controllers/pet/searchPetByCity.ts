@@ -1,0 +1,31 @@
+import { OrgAlreadyExistsError } from "@/services/errors/orgAlreadyExistsError";
+import { makeSearchPetService } from "@/services/factories/makeSearchPetService";
+import { FastifyReply, FastifyRequest } from "fastify";
+import { z } from "zod";
+
+export const searchPetByCity = async (request: FastifyRequest, reply: FastifyReply) => {
+    const orgBodySchema = z.object({
+        city: z.string(),
+    });
+
+    const { city } = orgBodySchema.parse(request.params);
+
+    try {
+        const searchPetService = makeSearchPetService();
+
+        const { pets } = await searchPetService.execute({
+            city
+        });
+
+        return reply.status(201).send(
+            pets
+        );
+    } catch (error) {
+        if (error instanceof OrgAlreadyExistsError) {
+            return reply.status(400).send({
+                message: error.message,
+            })
+        }
+        throw error
+    }
+}
