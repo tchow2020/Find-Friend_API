@@ -3,6 +3,7 @@ import { env } from "./env";
 import { ZodError } from "node_modules/zod/v4/classic/index.cjs";
 import { orgRoutes } from "./http/controllers/org/routes";
 import fastifyJwt from "@fastify/jwt";
+import { PetRoutes } from "./http/controllers/pet/routes";
 
 export const app = fastify();
 
@@ -14,6 +15,7 @@ app.register(fastifyJwt, {
 })
 
 app.register(orgRoutes);
+app.register(PetRoutes);
 
 app.setErrorHandler((error, _request, reply) => {
     if (error instanceof ZodError) {
