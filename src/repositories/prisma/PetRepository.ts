@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { IPetsRepository } from "../interfacePetRepository";
 
 export class PrismaPetRepository implements IPetsRepository {
-    async create(data: Prisma.PetCreateInput) {
+    async create(data: Prisma.PetUncheckedCreateInput) {
         const pet = await prisma.pet.create({
             data
         })
@@ -24,4 +24,10 @@ export class PrismaPetRepository implements IPetsRepository {
         return pets;
     }
 
+    async findPetFilterByCharacteristics(petFilter: Prisma.PetWhereInput) {
+        const pet = await prisma.pet.findMany({
+            where: petFilter
+        })
+        return pet;
+    }
 }
