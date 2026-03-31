@@ -4,7 +4,7 @@ import { IOrgsRepository } from "@/repositories/interfaceOrgRepository"
 import { ResourceNotFoundError } from "./errors/resourceNotFoundError"
 
 interface createPetServiceRequest {
-    orgId: string
+    org: string
     name: string
     about: string
     age: string
@@ -25,7 +25,7 @@ export class CreatePetService {
         private orgsRepository: IOrgsRepository) { }
 
     async execute({
-        orgId,
+        org,
         name,
         about,
         age,
@@ -35,14 +35,14 @@ export class CreatePetService {
         ambitent,
         images,
     }: createPetServiceRequest): Promise<createPetServiceResponse> {
-        const org = await this.orgsRepository.findById(orgId)
+        const orgId = await this.orgsRepository.findById(org)
 
-        if (!org) {
+        if (!orgId) {
             throw new ResourceNotFoundError()
         }
 
         const pet = await this.petsRepository.create({
-            org: { connect: { id: org.id } },
+            orgId: orgId.id,
             name,
             about,
             age,

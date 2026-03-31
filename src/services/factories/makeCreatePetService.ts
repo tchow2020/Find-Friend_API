@@ -1,10 +1,10 @@
-import { PrismaCreatePetRepository } from "@/repositories/prisma/PetRepository"
+import { PrismaPetRepository } from "@/repositories/prisma/PetRepository"
 import { CreatePetService } from "../createPet"
-import { PrismaCreateOrgRepository } from "@/repositories/prisma/OrgRepository"
+import { PrismaOrgRepository } from "@/repositories/prisma/OrgRepository"
 
 export function makeCreatePetService() {
-    const prismaCreatePetRepository = new PrismaCreatePetRepository()
-    const prismaCreateOrgRepository = new PrismaCreateOrgRepository()
+    const prismaCreatePetRepository = new PrismaPetRepository()
+    const prismaCreateOrgRepository = new PrismaOrgRepository()
     const createPetService = new CreatePetService(prismaCreatePetRepository, prismaCreateOrgRepository)
 
     return createPetService
