@@ -21,6 +21,7 @@ export const authenticateOrg = async (request: FastifyRequest, reply: FastifyRep
         const token = await reply.jwtSign({}, {
             sign: {
                 sub: org.id,
+                expiresIn: '24h'
             }
         })
 
