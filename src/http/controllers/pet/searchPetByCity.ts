@@ -1,4 +1,4 @@
-import { OrgAlreadyExistsError } from "@/services/errors/orgAlreadyExistsError";
+import { noHavePetsAvailableInThisCityError } from "@/services/errors/noHavePetsAvailableInThisCityError";
 import { makeSearchPetService } from "@/services/factories/makeSearchPetService";
 import { FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
@@ -21,7 +21,7 @@ export const searchPetByCity = async (request: FastifyRequest, reply: FastifyRep
             pets
         );
     } catch (error) {
-        if (error instanceof OrgAlreadyExistsError) {
+        if (error instanceof noHavePetsAvailableInThisCityError) {
             return reply.status(400).send({
                 message: error.message,
             })

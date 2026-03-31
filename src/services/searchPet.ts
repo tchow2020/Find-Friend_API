@@ -20,7 +20,7 @@ export class SearchPetService {
     }: searchPetServiceRequest): Promise<searchPetServiceResponse> {
         const pets = await this.petsRepository.findByCity(city)
 
-        if (!pets) {
+        if (!pets || pets.length === 0) {
             throw new noHavePetsAvailableInThisCityError()
         }
 
