@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { InMemoryOrgsRepository } from "@/repositories/in-memory/inMemoryOrgRepository";
 import { hash } from "bcryptjs";
-import { AuthenticateOrgService } from "./authenticateOrg";
+import { AuthenticateOrgService } from "./authenticate";
 import { InvalidCredentialsError } from "./errors/invalidCredentialsError";
 
 let IOrgsRepository: InMemoryOrgsRepository
