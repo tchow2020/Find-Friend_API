@@ -4,11 +4,11 @@ import { FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 
 export const searchPetByCity = async (request: FastifyRequest, reply: FastifyReply) => {
-    const orgBodySchema = z.object({
+    const cityBodySchema = z.object({
         city: z.string(),
     });
 
-    const { city } = orgBodySchema.parse(request.params);
+    const { city } = cityBodySchema.parse(request.params);
 
     try {
         const searchPetService = makeSearchPetService();

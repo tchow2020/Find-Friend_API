@@ -24,6 +24,15 @@ export class PrismaPetRepository implements IPetsRepository {
         return pets;
     }
 
+    async findById(id: string) {
+        const pet = await prisma.pet.findUnique({
+            where: {
+                id: id
+            }
+        })
+        return pet;
+    }
+
     async findPetFilterByCharacteristics(petFilter: Prisma.PetWhereInput) {
         const pet = await prisma.pet.findMany({
             where: petFilter
